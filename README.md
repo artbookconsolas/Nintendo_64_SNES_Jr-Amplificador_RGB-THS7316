@@ -6,6 +6,11 @@
 
 Documentación en español del amplificador RGB de 3 canales basado en el **Texas Instruments THS7316**, usado para restaurar la salida RGB del **Nintendo 64 (VDC-NUS)** y del **SNES Jr / Super Famicom Jr**.
 
+> [!WARNING]
+> **Este mod puede destruir tu consola si se hace mal.** Se suelda directamente sobre la placa, en puntos muy pequeños y cerca de componentes delicados. Un cortocircuito, una soldadura fría, estaño de más o un cable que toque el chip equivocado pueden dejar la consola inservible de forma **permanente**.
+>
+> Antes de empezar: trabaja siempre con la consola **desconectada de la corriente**, verifica la **revisión de la placa y el chip** (un N64 con MAV-NUS no sirve para este mod), usa soldador de punta fina con flux y comprueba cada conexión con multímetro. Si no tienes experiencia soldando en placas de consola, practica primero en una placa de descarte o pide ayuda a alguien con experiencia. El autor de esta guía **no se hace responsable** de consolas dañadas.
+
 ## Contenido
 
 - [Sobre este proyecto](#sobre-este-proyecto)
@@ -199,6 +204,8 @@ El conector MultiAV es el mismo en SNES y N64 (cambia la región y qué señales
 
 > Requiere un N64 con **VDC-NUS**. Si tu consola tiene MAV-NUS o AVDC-NUS, este mod no funciona.
 
+> ⚠️ Antes de soldar, lee la **advertencia de seguridad** al inicio del documento. Un corto entre R8–R10 o contra los pines del VDC-NUS puede dañar la consola de forma permanente.
+
 ### 1. Desmontaje
 
 1. Retira el **Jumper Pak** o **Expansion Pak**.
@@ -268,6 +275,8 @@ Las salidas del amplificador (después de las resistencias de 75 Ω) van a:
 ## Instalación en SNES Jr
 
 > Válido para **SNS-101** y **SHVC-101**. El amplificador se monta en la cara inferior de la placa, sobre los vías RGB que están **debajo del pin 10 del puerto de cartuchos**.
+
+> ⚠️ Antes de soldar, lee la **advertencia de seguridad** al inicio del documento. Los vías RGB están muy cerca de otros puntos: revisa con lupa que no quede estaño puenteado antes de encender.
 
 ### 1. Desmontaje
 
@@ -435,4 +444,4 @@ El texto y las fotos propias de este repositorio se publican bajo **Creative Com
 
 ## Aviso legal
 
-Este es un proyecto de documentación hecho por aficionados y **no está afiliado a Nintendo**. Abrir y modificar una consola anula su garantía y conlleva riesgo de dañarla de forma permanente. Verifica siempre la revisión de tu placa, trabaja con la consola **desconectada** y usa la información bajo tu propia responsabilidad.
+Este es un proyecto de documentación hecho por aficionados y **no está afiliado a Nintendo**. Abrir y modificar una consola anula su garantía y conlleva el riesgo real de **destruirla de forma permanente**: un corto, una soldadura mal hecha o un cable suelto pueden dañar la placa o el chip de video sin posibilidad de reparación sencilla. Verifica siempre la revisión de tu placa y el chip antes de soldar, trabaja con la consola **desconectada** y usa la información bajo tu propia responsabilidad. Si no tienes experiencia, pide ayuda antes de intervenir la consola.
