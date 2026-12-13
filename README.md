@@ -21,7 +21,7 @@ Documentación en español del amplificador RGB de 3 canales basado en el **Texa
 - [Ajuste de brillo](#ajuste-de-brillo)
 - [Solución de problemas](#solución-de-problemas)
 - [Fotos](#fotos)
-- [Créditos y referencias](#créditos-y-referencias)
+- [Créditos y agradecimientos](#créditos-y-agradecimientos)
 - [Licencia](#licencia)
 - [Aviso legal](#aviso-legal)
 
@@ -34,7 +34,7 @@ Este repositorio reúne, en español, todo lo necesario para montar un **amplifi
 
 La documentación se centra en **los puntos de soldadura de cada consola**, el cableado al puerto MultiAV y los detalles prácticos del montaje. Las fotos del proceso están en la carpeta [`img/`](img/).
 
-La PCB es un **diseño propio (revisión 1)** e incluye **3 jumpers**, uno por canal, para habilitar la atenuación de 1,2 kΩ. Los archivos Gerber no están publicados por ahora; el circuito también se puede armar con un **adaptador SOIC-8 a DIP-8**, como se hizo en el prototipo.
+La PCB es un **diseño propio (v1.8)** e incluye **3 jumpers**, uno por canal, para habilitar la atenuación de 1,2 kΩ. Los archivos Gerber no están publicados por ahora; el circuito también se puede armar con un **adaptador SOIC-8 a DIP-8**, como se hizo en el prototipo.
 
 ## Compatibilidad
 
@@ -73,8 +73,7 @@ El THS7316 es la versión recomendada frente al THS7314: su filtro está sintoni
 | R4–R6 | 1,2 kΩ, 1 % | 3 | Atenuación de entrada (SNES Jr) |
 | C1 | 100 nF (0.1 µF) | 1 | Desacoplo entre V+ y GND |
 | JP1–JP3 | Puentes/jumpers | 3 | Conectan R4–R6 a GND (uno por canal) |
-| C2–C4 | 220 µF | 3 | Opcional: acoplo de salida si el cable no los lleva |
-| — | PCB rev. 1 o adaptador SOIC-8 a DIP-8 | 1 | Diseño propio; el Gerber no está publicado |
+| — | PCB v1.8 o adaptador SOIC-8 a DIP-8 | 1 | Diseño propio; el Gerber no está publicado |
 | — | Cable 26–30 AWG | — | Para las conexiones internas |
 
 ### Herramientas
@@ -162,7 +161,7 @@ Puedes usar puentes de estaño, resistencias de 0 Ω o un pin header de 2,54 mm 
 | Dato | Valor |
 | --- | --- |
 | Diseño | Propio, desde cero |
-| Revisión | 1 |
+| Revisión | v1.8 |
 | Chip | THS7316DR (SOIC-8) |
 | Atenuación | 3 jumpers, uno por canal (R, G, B), sobre R4–R6 |
 | Serigrafía | `[ ] = N64` / `[X] = SNES` en la cara trasera |
@@ -301,7 +300,7 @@ En ambos casos respeta el orden: **R → IN1, G → IN2, B → IN3**.
 
 El SNES Jr entrega las señales RGB a un nivel más alto de lo que espera el THS7316, por lo que la imagen suele salir **demasiado brillante y con ringing**. La solución es poner una resistencia de **1,2 kΩ desde cada entrada a GND**, en los mismos vías RGB.
 
-En la **PCB rev. 1** esto ya está resuelto: solo hay que **unir los jumpers JP1–JP3** (ver [atenuación con jumpers](#atenuación-de-entrada-con-jumpers-jp1jp3)). Si armas el circuito en un adaptador, suelda las tres resistencias directamente a GND.
+En la **PCB v1.8** esto ya está resuelto: solo hay que **unir los jumpers JP1–JP3** (ver [atenuación con jumpers](#atenuación-de-entrada-con-jumpers-jp1jp3)). Si armas el circuito en un adaptador, suelda las tres resistencias directamente a GND.
 
 - En **SNES Jr americana (SNS-101)** se unen **los tres jumpers**.
 - En **Super Famicom Jr (SHVC-101)** hay que **comprobarlo** en la unidad: el instalador decide si los cierra o los deja abiertos.
@@ -368,13 +367,13 @@ Es una señal **TTL**: para SCART se recomienda unos **470 Ω en serie** en el c
 
 ## Ajuste de brillo
 
-| Consola | ¿Necesita atenuación? | Ajuste en la PCB rev. 1 |
+| Consola | ¿Necesita atenuación? | Ajuste en la PCB v1.8 |
 | --- | --- | --- |
 | Nintendo 64 | **No** | JP1–JP3 abiertos (ninguno) |
 | SNES Jr americana (SNS-101) | **Sí** | JP1–JP3 unidos (1,2 kΩ a GND) |
 | Super Famicom Jr (SHVC-101) | Comprobar en la unidad | El instalador decide |
 
-Si la imagen sigue demasiado brillante, aumenta la atenuación; si queda apagada, redúcela. Con la placa rev. 1 los jumpers solo permiten activar o desactivar el valor fijo de 1,2 kΩ: si necesitas otro valor, cambia R4–R6. Ajusta siempre en el **lado de entrada**, nunca las resistencias de 75 Ω de salida.
+Si la imagen sigue demasiado brillante, aumenta la atenuación; si queda apagada, redúcela. Con la placa v1.8 los jumpers solo permiten activar o desactivar el valor fijo de 1,2 kΩ: si necesitas otro valor, cambia R4–R6. Ajusta siempre en el **lado de entrada**, nunca las resistencias de 75 Ω de salida.
 
 ## Solución de problemas
 
@@ -399,14 +398,14 @@ Si la imagen sigue demasiado brillante, aumenta la atenuación; si queda apagada
   <img src="img/placa-trasera.png" alt="Placa del amplificador THS7316, cara trasera" width="40%">
 </p>
 
-<p align="center"><em>Placa rev. 1 del amplificador. La cara trasera lleva la serigrafía <code>[ ] = N64</code> / <code>[X] = SNES</code> para la posición de los jumpers JP1–JP3.</em></p>
+<p align="center"><em>Placa v1.8 del amplificador. La cara trasera lleva la serigrafía <code>[ ] = N64</code> / <code>[X] = SNES</code> para la posición de los jumpers JP1–JP3.</em></p>
 
 Las imágenes del proceso están en [`img/`](img/):
 
 | Archivo | Contenido |
 | --- | --- |
-| `img/placa-frontal.png` | Placa rev. 1, cara frontal (con JP1–JP3) |
-| `img/placa-trasera.png` | Placa rev. 1, cara trasera (serigrafía `[ ] = N64` / `[X] = SNES`) |
+| `img/placa-frontal.png` | Placa v1.8, cara frontal (con JP1–JP3) |
+| `img/placa-trasera.png` | Placa v1.8, cara trasera (serigrafía `[ ] = N64` / `[X] = SNES`) |
 | `img/n64-puntos.jpg` | Puntos RGB del N64 (R8, R9 y R10) |
 | `img/n64-multiav.jpg` | Conexiones al MultiAV del N64 |
 | `img/n64-instalado.jpg` | Amplificador montado en el N64 |
@@ -414,15 +413,18 @@ Las imágenes del proceso están en [`img/`](img/):
 | `img/snesjr-multiav.jpg` | Conexiones al MultiAV del SNES Jr |
 | `img/snesjr-instalado.jpg` | Amplificador montado en el SNES Jr |
 
-## Créditos y referencias
+## Créditos y agradecimientos
 
-Este documento se basa en la guía clásica del amplificador THS7314/THS7316 y en la documentación pública de la comunidad:
+**Agradecimientos especiales a [ConsoleMods](https://consolemods.org)** por la documentación que sirvió de base para los puntos de soldadura y el montaje:
+
+- [ConsoleMods – N64: RGB Mod DIY RGB Amp](https://consolemods.org/wiki/N64:RGB_Mod_DIY_RGB_Amp)
+- [ConsoleMods – SNES: SNES Jr DIY Bypass](https://consolemods.org/wiki/SNES:SNES_Jr_DIY_Bypass)
+
+También sirvieron de referencia la guía clásica del amplificador THS7314/THS7316 y otra documentación pública de la comunidad:
 
 - [RetroRGB – N64 RGB Mod, DIY RGB Amp](https://retrorgb.com/n64rgb.html)
 - [RetroRGB – SNES Mini DIY Amp Bypass](https://retrorgb.com/snesminidiybypass.html)
 - [RetroRGB – THS7314/THS7316](https://retrorgb.com/thsamps.html)
-- [ConsoleMods – N64: RGB Mod DIY RGB Amp](https://consolemods.org/wiki/N64:RGB_Mod_DIY_RGB_Amp)
-- [ConsoleMods – SNES: SNES Jr DIY Bypass](https://consolemods.org/wiki/SNES:SNES_Jr_DIY_Bypass)
 - [Texas Instruments – Datasheet THS7316](https://www.ti.com/lit/ds/symlink/ths7316.pdf)
 
 Documentación en español mantenida por [artbookconsolas](https://github.com/artbookconsolas).
